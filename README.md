@@ -4,7 +4,7 @@ A transparent, configurable **Retrieval-Augmented Generation (RAG)** platform th
 
 Every stage of the pipeline (parsing, chunking, embedding, retrieval, reranking, generation) is visible, configurable and versioned. That makes the system a reliable **test bench** for measuring how each setting affects answer quality, hallucination and prompt-injection resistance.
 
-> **Status:** in active development. See the [Roadmap](#roadmap) for progress. The full design is in [RAG Dashboard Technical Design.pdf](RAG%20Dashboard%20Technical%20Design.pdf).
+> **Status:** in active development. See the [Roadmap](#roadmap) for progress. The full design is in [RAG Dashboard Technical Design.pdf](Documents/RAG%20Dashboard%20Technical%20Design.pdf); the code layout is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ---
 
