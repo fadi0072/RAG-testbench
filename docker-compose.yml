@@ -1,0 +1,55 @@
+name: rag-testbench
+
+# Local development only. The rag/rag database credentials are throwaway dev values;
+# real secrets come from .env (see .env.example).
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: rag
+      POSTGRES_DB: rag
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  api:
+    build: ./backend
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://rag:rag@db:5432/rag
+      REDIS_URL: redis://redis:6379/0
+      STORAGE_DIR: /storage
+    ports: ["8000:8000"]
+    volumes: ["./backend:/app", "./storage:/storage"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+
+  worker:
+    build: ./backend
+    command: arq app.workers.worker.WorkerSettings
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://rag:rag@db:5432/rag
+      REDIS_URL: redis://redis:6379/0
+      STORAGE_DIR: /storage
+    volumes: ["./backend:/app", "./storage:/storage"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+
+# Tracing: use Langfuse Cloud (EU region) via LANGFUSE_* in .env.
+# Self-hosting Langfuse v3 needs ClickHouse + MinIO too: https://langfuse.com/self-hosting
+
+volumes:
+  pgdata:
