@@ -1,7 +1,7 @@
 """arq worker: runs ingestion outside the request. Start with
 `arq app.workers.worker.WorkerSettings`."""
 
-from typing import Any
+from typing import Any, ClassVar
 
 from arq.connections import RedisSettings
 
@@ -21,7 +21,7 @@ async def ingest_document(ctx: dict[str, Any], document_id: str) -> None:
 
 
 class WorkerSettings:
-    functions = [ingest_document]
+    functions: ClassVar[list[Any]] = [ingest_document]
     redis_settings = RedisSettings.from_dsn(get_settings().redis_url)
     max_tries = 3
     job_timeout = 600
