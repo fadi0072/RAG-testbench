@@ -155,3 +155,7 @@ The response always includes the retrieved chunks alongside the answer.
 ## Author
 
 **Fahad** · [GitHub @fadi0072](https://github.com/fadi0072)
+
+## License
+
+Released under the [MIT License](LICENSE).
