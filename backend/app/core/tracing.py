@@ -1,8 +1,9 @@
 """Langfuse wrapper. Returns a no-op tracer when keys are not configured,
 so local runs and tests never need Langfuse."""
 
+from collections.abc import Iterator
 from contextlib import contextmanager
-from typing import Any, Iterator
+from typing import Any
 
 from app.core.config import get_settings
 
