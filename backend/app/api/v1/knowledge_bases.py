@@ -1,13 +1,18 @@
 """Dashboard endpoints: knowledge bases, documents, web sources, config versions.
 Routers stay thin; heavy work is enqueued to the worker."""
 
+from typing import Annotated
 from uuid import UUID
 
 from fastapi import APIRouter, File, HTTPException, UploadFile, status
 
 from app.api.v1.deps import DbSession
 from app.schemas.knowledge_base import (
-    DocumentOut, KnowledgeBaseCreate, KnowledgeBaseOut, RagConfigIn, RagConfigOut,
+    DocumentOut,
+    KnowledgeBaseCreate,
+    KnowledgeBaseOut,
+    RagConfigIn,
+    RagConfigOut,
     WebSourceCreate,
 )
 
@@ -23,7 +28,7 @@ def create_kb(body: KnowledgeBaseCreate, db: DbSession) -> KnowledgeBaseOut:
 
 @router.post("/{kb_id}/documents", response_model=list[DocumentOut], status_code=202)
 async def upload_documents(
-    kb_id: UUID, db: DbSession, files: list[UploadFile] = File(...)
+    kb_id: UUID, db: DbSession, files: Annotated[list[UploadFile], File()]
 ) -> list[DocumentOut]:
     raise _TODO  # milestone 1-2: save file, content_hash dedup (409), insert queued, enqueue
 

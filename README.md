@@ -1,5 +1,7 @@
 # RAG Testbench
 
+[![CI](https://github.com/fadi0072/RAG-testbench/actions/workflows/ci.yml/badge.svg)](https://github.com/fadi0072/RAG-testbench/actions/workflows/ci.yml)
+
 A transparent, configurable **Retrieval-Augmented Generation (RAG)** platform that turns PDFs and web pages into a chatbot that answers with **cited sources**, exposed through a single, stable query API.
 
 Every stage of the pipeline (parsing, chunking, embedding, retrieval, reranking, generation) is visible, configurable and versioned. That makes the system a reliable **test bench** for measuring how each setting affects answer quality, hallucination and prompt-injection resistance.
