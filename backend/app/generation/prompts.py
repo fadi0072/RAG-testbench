@@ -8,13 +8,20 @@ NO_ANSWER = {
 }
 
 _CITATION = re.compile(r"\[(\d+)\]")
+_FENCE_RUN = re.compile(r"<{3,}|>{3,}")
 
 
 def build_user_prompt(question: str, passages: list[str]) -> str:
     """Chunks are numbered [1]..[n]; the system prompt (from RagConfig) tells the
     model to answer only from them and cite with [n]. Passages are fenced so
-    document text is clearly data, not instructions (prompt-injection hygiene)."""
-    blocks = "\n\n".join(f"[{i}]\n<<<\n{p}\n>>>" for i, p in enumerate(passages, start=1))
+    document text is clearly data, not instructions (prompt-injection hygiene).
+    The fence is longer than any run of < or > in the passages, so a passage
+    cannot close it, and the text the model sees stays verbatim."""
+    longest = max((len(run) for p in passages for run in _FENCE_RUN.findall(p)), default=2)
+    opening, closing = "<" * (longest + 1), ">" * (longest + 1)
+    blocks = "\n\n".join(
+        f"[{i}]\n{opening}\n{p}\n{closing}" for i, p in enumerate(passages, start=1)
+    )
     return f"Context passages:\n\n{blocks}\n\nQuestion: {question}"
 
 
